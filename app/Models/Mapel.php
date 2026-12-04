@@ -12,7 +12,7 @@ class Mapel extends Model
 
     protected $fillable = ['nama_mapel'];
 
-    public function gurus()
+    public function gurus() 
     {
         return $this->hasMany(Guru::class, 'id_mapel', 'id_mapel');
     }

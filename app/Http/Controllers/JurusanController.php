@@ -8,14 +8,32 @@ use App\Models\Mapel;
 
 class JurusanController extends Controller
 {
-    public function index()
-    {
-        $totalGuru = Guru::count();
-        $totalMapel = Mapel::count();
-        $mapels = Mapel::withCount('gurus')->orderBy('id_mapel', 'asc')->get();
+   public function index(Request $request)
+{
+    $keyword = $request->cari;
+    $mapelId = $request->mapel;
 
-        return view('dashboard', compact('totalGuru', 'totalMapel', 'mapels'));
+    $query = Guru::with('mapel');
+
+    if (!empty($keyword)) {
+        $query->where(function ($q) use ($keyword) {
+            $q->where('nama_guru', 'like', "%{$keyword}%")
+              ->orWhere('nip', 'like', "%{$keyword}%")
+              ->orWhereHas('mapel', function ($m) use ($keyword) {
+                  $m->where('nama_mapel', 'like', "%{$keyword}%");
+              });
+        });
     }
+
+    if (!empty($mapelId)) {
+        $query->where('id_mapel', $mapelId);
+    }
+
+    $gurus = $query->get();
+    $mapels = Mapel::all();
+
+    return view('guru', compact('gurus', 'mapels', 'keyword', 'mapelId'));
+}
 
     public function guru(Request $request)
     {

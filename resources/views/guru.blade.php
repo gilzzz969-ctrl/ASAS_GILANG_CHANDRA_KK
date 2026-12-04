@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Data Guru - Jurusan PPLG')
 
@@ -26,21 +26,21 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <h2 class="fw-bold mb-0">Data Guru & Mata Pelajaran</h2>
+                <h2 class="fw-bold mb-0">Data Guru &amp; Mata Pelajaran</h2>
                 <span class="badge bg-primary-subtle text-primary border border-primary-subtle">INNER JOIN</span>
             </div>
             <p class="text-secondary mb-0">Daftar tenaga pendidik produktif jurusan PPLG beserta mata pelajaran yang diampu.</p>
         </div>
 
         <div class="d-flex flex-wrap align-items-center gap-2">
-            <form method="GET" action="{{ route('guru.index') }}" class="d-flex gap-2">
+            <form method="GET" action="{{ route('admin.guru.index') }}" class="d-flex gap-2">
                 @if(!empty($mapelId))
                     <input type="hidden" name="mapel" value="{{ $mapelId }}">
                 @endif
                 <input type="text" name="cari" class="form-control" placeholder="Cari nama / NIP / mapel..." value="{{ $keyword }}">
                 <button type="submit" class="btn btn-primary px-3">Cari</button>
                 @if(!empty($keyword) || !empty($mapelId))
-                    <a href="{{ route('guru.index') }}" class="btn btn-outline-secondary">Reset</a>
+                    <a href="{{ route('admin.guru.index') }}" class="btn btn-outline-secondary">Reset</a>
                 @endif
             </form>
 
@@ -52,12 +52,12 @@
 
     {{-- Filter chip per mapel --}}
     <div class="d-flex flex-wrap gap-2 mb-4">
-        <a href="{{ route('guru.index', ['cari' => $keyword]) }}"
+        <a href="{{ route('admin.guru.index', ['cari' => $keyword]) }}"
            class="btn btn-sm rounded-pill {{ empty($mapelId) ? 'btn-primary' : 'btn-outline-secondary bg-white' }}">
             Semua Mapel ({{ $gurus->count() }})
         </a>
         @foreach($mapels as $m)
-            <a href="{{ route('guru.index', ['mapel' => $m->id_mapel, 'cari' => $keyword]) }}"
+            <a href="{{ route('admin.guru.index', ['mapel' => $m->id_mapel, 'cari' => $keyword]) }}"
                class="btn btn-sm rounded-pill {{ (string)$mapelId === (string)$m->id_mapel ? 'btn-primary' : 'btn-outline-secondary bg-white' }}">
                 {{ $m->nama_mapel }}
             </a>
@@ -120,7 +120,7 @@
 <div class="modal fade" id="modalTambahGuru" tabindex="-1" aria-labelledby="modalTambahGuruLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
-            <form method="POST" action="{{ route('guru.store') }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('admin.guru.store') }}" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="modalTambahGuruLabel">Uji Tambah Data Guru</h5>
@@ -133,7 +133,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-medium">Nama Guru</label>
-                        <input type="text" name="nama_guru" class="form-control" value="{{ old('nama_guru') }}" placeholder="Nama lengkap & gelar" required>
+                        <input type="text" name="nama_guru" class="form-control" value="{{ old('nama_guru') }}" placeholder="Nama lengkap &amp; gelar" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-medium">Jenis Kelamin</label>
